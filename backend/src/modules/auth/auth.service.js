@@ -34,8 +34,14 @@ const AuthService = {
       throw error;
     }
 
-    if (password.length < 6) {
-      const error = new Error('Mật khẩu phải có ít nhất 6 ký tự!');
+    if (password.length < 8) {
+      const error = new Error('Mật khẩu phải có ít nhất 8 ký tự!');
+      error.statusCode = 400;
+      throw error;
+    }
+
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password) && !/[^a-zA-Z0-9]/.test(password)) {
+      const error = new Error('Mật khẩu phải chứa ít nhất 1 ký tự đặc biệt (ví dụ: @, #, $, !...)!');
       error.statusCode = 400;
       throw error;
     }
@@ -179,8 +185,14 @@ const AuthService = {
       throw error;
     }
 
-    if (new_password.length < 6) {
-      const error = new Error('Mật khẩu mới phải có ít nhất 6 ký tự!');
+    if (new_password.length < 8) {
+      const error = new Error('Mật khẩu mới phải có ít nhất 8 ký tự!');
+      error.statusCode = 400;
+      throw error;
+    }
+
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(new_password) && !/[^a-zA-Z0-9]/.test(new_password)) {
+      const error = new Error('Mật khẩu mới phải chứa ít nhất 1 ký tự đặc biệt (ví dụ: @, #, $, !...)!');
       error.statusCode = 400;
       throw error;
     }

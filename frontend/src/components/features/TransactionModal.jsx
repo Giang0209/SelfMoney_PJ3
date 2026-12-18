@@ -331,12 +331,24 @@ export const TransactionModal = ({ isOpen, onClose, onSuccess, preset = null }) 
       image_url: imageUrl || null,
     };
     if (activeTab === 'EXPENSE') {
+      if (!fromId) {
+        setError('Vui lòng chọn hoặc tạo Nguồn tiền (Ví / Hũ) trước khi chi tiêu!');
+        return;
+      }
       payload.from_account_id = fromId;
       payload.category_id = categoryId;
     } else if (activeTab === 'INCOME') {
+      if (!toId) {
+        setError('Vui lòng chọn hoặc tạo Nguồn tiền để nhận khoản thu nhập!');
+        return;
+      }
       payload.to_account_id = toId;
       payload.category_id = categoryId;
     } else {
+      if (!fromId || !toId) {
+        setError('Vui lòng chọn đầy đủ nguồn gửi và nguồn nhận!');
+        return;
+      }
       payload.from_account_id = fromId;
       payload.to_account_id = toId;
     }

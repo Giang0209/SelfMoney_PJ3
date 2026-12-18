@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
-import { Mail, Lock, User, Sparkles, AlertCircle } from 'lucide-react';
+import { Mail, Lock, User, Sparkles, AlertCircle, Info, Check } from 'lucide-react';
 
 export const Register = () => {
   const [fullName, setFullName] = useState('');
@@ -20,13 +20,18 @@ export const Register = () => {
     e.preventDefault();
     setError('');
 
-    if (password !== confirmPassword) {
-      setError('Mật khẩu xác nhận không khớp!');
+    if (password.length < 8) {
+      setError('Mật khẩu phải chứa ít nhất 8 ký tự!');
       return;
     }
 
-    if (password.length < 6) {
-      setError('Mật khẩu phải chứa ít nhất 6 ký tự!');
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password) && !/[^a-zA-Z0-9]/.test(password)) {
+      setError('Mật khẩu phải chứa ít nhất 1 ký tự đặc biệt (ví dụ: @, #, $, !...)!');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError('Mật khẩu xác nhận không khớp!');
       return;
     }
 
@@ -99,12 +104,33 @@ export const Register = () => {
             <Input
               label="Mật khẩu"
               type="password"
-              placeholder="Ít nhất 6 ký tự"
+              placeholder="Tối thiểu 8 ký tự"
               icon={Lock}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+
+            {/* Hướng dẫn quy định tạo mật khẩu */}
+            <div className="p-3.5 bg-blue-50/70 border border-blue-100 rounded-2xl text-[11px] text-slate-600 space-y-1.5 -mt-1">
+              <p className="font-extrabold text-blue-900 flex items-center gap-1.5">
+                <Info size={13} className="text-blue-500 shrink-0" />
+                <span>Quy định tạo mật khẩu an toàn:</span>
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-[11px] font-medium">
+                <li className={`flex items-center gap-1.5 transition-colors ${password.length >= 8 ? 'text-emerald-700 font-bold' : 'text-slate-500'}`}>
+                  {password.length >= 8 ? <Check size={12} className="text-emerald-600 shrink-0" /> : <span className="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0" />}
+                  <span>Tối thiểu 8 ký tự (bắt buộc)</span>
+                </li>
+                <li className={`flex items-center gap-1.5 transition-colors ${/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password) || /[^a-zA-Z0-9]/.test(password) ? 'text-emerald-700 font-bold' : 'text-slate-500'}`}>
+                  {/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password) || /[^a-zA-Z0-9]/.test(password) ? <Check size={12} className="text-emerald-600 shrink-0" /> : <span className="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0" />}
+                  <span>1 ký tự đặc biệt (@, #...) (bắt buộc)</span>
+                </li>
+              </ul>
+              <p className="text-[10px] text-slate-400 italic">
+                * Có thể kết hợp thêm chữ cái và số (0-9) tùy chọn để tăng tính bảo mật.
+              </p>
+            </div>
 
             <Input
               label="Xác nhận mật khẩu"

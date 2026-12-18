@@ -40,6 +40,13 @@ const AccountService = {
 
   async create(userId, type, { name, balance, icon, color }) {
     const def = DEFAULTS[type];
+    const finalName = cleanName(name, def.label);
+
+    const existing = await AccountModel.findByName(userId, type, finalName);
+    if (existing) {
+      throw httpError(409, `Tên ${def.label} này đã tồn tại, vui lòng chọn tên khác!`);
+    }
+
     const initial = balance === undefined || balance === null || balance === '' ? 0 : Number(balance);
     if (!Number.isFinite(initial) || initial < 0) {
       throw httpError(400, 'Số dư ban đầu phải là số không âm!');
@@ -47,7 +54,7 @@ const AccountService = {
     return AccountModel.create({
       userId,
       type,
-      name: cleanName(name, def.label),
+      name: finalName,
       balance: initial,
       icon: cleanIcon(icon) || def.icon,
       color: cleanColor(color) || def.color,
@@ -57,8 +64,18 @@ const AccountService = {
   async update(id, userId, type, { name, icon, color }) {
     await this.getOne(id, userId, type);
     const label = DEFAULTS[type].label;
+
+    let finalName;
+    if (name !== undefined) {
+      finalName = cleanName(name, label);
+      const existing = await AccountModel.findByName(userId, type, finalName, id);
+      if (existing) {
+        throw httpError(409, `Tên ${label} này đã tồn tại, vui lòng chọn tên khác!`);
+      }
+    }
+
     return AccountModel.update(id, userId, {
-      name: name !== undefined ? cleanName(name, label) : undefined,
+      name: finalName,
       icon: cleanIcon(icon),
       color: cleanColor(color),
     });

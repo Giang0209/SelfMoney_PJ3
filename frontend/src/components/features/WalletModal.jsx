@@ -41,16 +41,6 @@ export const WALLET_ICONS = [
   { id: 'sparkles', label: 'Quỹ riêng', icon: Sparkles },
 ];
 
-// Gợi ý mẫu ví phổ biến
-const WALLET_PRESETS = [
-  { name: 'Tiền mặt', icon: 'banknote', color: '#CAFFBF' },
-  { name: 'Vietcombank', icon: 'landmark', color: '#BDE0FE' },
-  { name: 'Techcombank', icon: 'credit-card', color: '#FFCCD5' },
-  { name: 'MB Bank', icon: 'landmark', color: '#A0C4FF' },
-  { name: 'MoMo', icon: 'smartphone', color: '#FFC6FF' },
-  { name: 'ShopeePay', icon: 'shopping-bag', color: '#FFD6A5' },
-];
-
 export const WalletModal = ({
   isOpen,
   onClose,
@@ -88,12 +78,6 @@ export const WalletModal = ({
       color,
       icon
     });
-  };
-
-  const handleSelectPreset = (preset) => {
-    setName(preset.name);
-    setIcon(preset.icon);
-    setColor(preset.color);
   };
 
   // Lấy icon component đang chọn để render preview
@@ -178,35 +162,6 @@ export const WalletModal = ({
             </div>
           </div>
         </div>
-
-        {/* GỢI Ý NHANH (PRESET CHIPS) */}
-        {!initialData && (
-          <div className="space-y-1.5">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
-              Gợi ý nhanh ví phổ biến
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {WALLET_PRESETS.map((preset) => (
-                <button
-                  key={preset.name}
-                  type="button"
-                  onClick={() => handleSelectPreset(preset)}
-                  className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-all duration-150 flex items-center gap-1.5 ${
-                    name === preset.name
-                      ? 'bg-white shadow-xs border-slate-400 text-slate-900 scale-102'
-                      : 'bg-slate-50/90 border-slate-200/80 text-slate-600 hover:bg-white hover:border-slate-300'
-                  }`}
-                >
-                  <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: preset.color }}
-                  />
-                  <span>{preset.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* NHẬP TÊN VÍ TIỀN */}
         <Input

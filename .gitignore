@@ -28,9 +28,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Exclude progress reports
+# Exclude draft/progress reports & scratch
 BAO_CAO_TIEN_DO.md
-*BAO_CAO*
-*bao_cao*
-*baocao*
+BAO_CAO_PROJECT_3.md
+scratch/
 

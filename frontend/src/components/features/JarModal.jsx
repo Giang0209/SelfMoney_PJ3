@@ -29,16 +29,6 @@ export const JAR_ICONS = [
   { id: 'sparkles', label: 'Ước mơ', icon: Sparkles },
 ];
 
-const JAR_PRESETS = [
-  { name: 'Tiền trọ', icon: 'home', color: '#FFCCD5' },
-  { name: 'Quỹ phòng thân', icon: 'shield', color: '#CAFFBF' },
-  { name: 'Điện nước & Wifi', icon: 'zap', color: '#FDFFB6' },
-  { name: 'Tiền xăng xe', icon: 'car', color: '#A0C4FF' },
-  { name: 'Đổi điện thoại', icon: 'smartphone', color: '#FFD6A5' },
-  { name: 'Du lịch xả hơi', icon: 'plane', color: '#BDE0FE' },
-  { name: 'Quà biếu & Hiếu hỉ', icon: 'gift', color: '#FFC6FF' },
-];
-
 export const JarModal = ({
   isOpen,
   onClose,
@@ -75,12 +65,6 @@ export const JarModal = ({
       color,
       icon
     });
-  };
-
-  const handleSelectPreset = (preset) => {
-    setName(preset.name);
-    setIcon(preset.icon);
-    setColor(preset.color);
   };
 
   const CurrentIconObj = JAR_ICONS.find((item) => item.id === icon) || JAR_ICONS[0];
@@ -163,35 +147,6 @@ export const JarModal = ({
             </div>
           </div>
         </div>
-
-        {/* GỢI Ý NHANH HŨ PHỔ BIẾN */}
-        {!initialData && (
-          <div className="space-y-1.5">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
-              Gợi ý mục đích để dành phổ biến
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {JAR_PRESETS.map((preset) => (
-                <button
-                  key={preset.name}
-                  type="button"
-                  onClick={() => handleSelectPreset(preset)}
-                  className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-all duration-150 flex items-center gap-1.5 ${
-                    name === preset.name
-                      ? 'bg-white shadow-xs border-slate-400 text-slate-900 scale-102'
-                      : 'bg-slate-50/90 border-slate-200/80 text-slate-600 hover:bg-white hover:border-slate-300'
-                  }`}
-                >
-                  <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: preset.color }}
-                  />
-                  <span>{preset.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* NHẬP TÊN HŨ */}
         <Input

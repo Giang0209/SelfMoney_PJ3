@@ -282,7 +282,11 @@ export const Dashboard = () => {
                 <Wallet size={13} /> Tài khoản chi tiêu
               </p>
               <ul className="divide-y divide-slate-50">
-                {wallets.map((a) => <AccountRow key={a.id} account={a} />)}
+                {wallets.length === 0 ? (
+                  <li className="py-2.5 text-xs font-semibold text-slate-400">Chưa có tài khoản nào</li>
+                ) : (
+                  wallets.map((a) => <AccountRow key={a.id} account={a} />)
+                )}
               </ul>
             </div>
             <div>

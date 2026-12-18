@@ -1,8 +1,6 @@
 // Dữ liệu khởi tạo cho tài khoản mới (khớp schema: accounts + categories có icon/màu)
 module.exports = {
-  wallets: [
-    { name: 'Tiền mặt', icon: 'banknote', color: '#CAFFBF', balance: 0 },
-  ],
+  wallets: [],
   categories: [
     { name: 'Ăn uống', type: 'EXPENSE', icon: 'utensils', color: '#FFD6A5' },
     { name: 'Di chuyển', type: 'EXPENSE', icon: 'car', color: '#A0C4FF' },

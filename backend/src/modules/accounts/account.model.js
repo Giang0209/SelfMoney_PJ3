@@ -28,6 +28,17 @@ const AccountModel = {
     return result.rows[0];
   },
 
+  async findByName(userId, type, name, excludeId = null) {
+    const result = await db.query(
+      `SELECT id FROM accounts
+       WHERE user_id = $1 AND type = $2 AND LOWER(name) = LOWER($3)
+         AND ($4::uuid IS NULL OR id <> $4::uuid)
+       LIMIT 1;`,
+      [userId, type, name, excludeId]
+    );
+    return result.rows[0];
+  },
+
   async create({ userId, name, type, balance, icon, color }) {
     const result = await db.query(
       `INSERT INTO accounts (user_id, name, type, balance, icon, color)
